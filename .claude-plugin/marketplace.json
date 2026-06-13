@@ -1,0 +1,15 @@
+{
+  "name": "open-dynamic-workflow",
+  "owner": {
+    "name": "liangbin",
+    "email": "millerliang97@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "odw",
+      "source": "./plugins/claude-code",
+      "description": "Plan → execute → audit harness: drive a reviewed task graph with subagents and a blind audit loop",
+      "keywords": ["workflow", "dag", "audit", "orchestration", "agent"]
+    }
+  ]
+}

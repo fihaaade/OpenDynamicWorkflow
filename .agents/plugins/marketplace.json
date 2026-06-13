@@ -1,0 +1,13 @@
+{
+  "name": "open-dynamic-workflow",
+  "owner": {
+    "name": "liangbin"
+  },
+  "plugins": [
+    {
+      "name": "odw",
+      "source": "./plugins/codex",
+      "description": "Plan → execute → audit harness for Codex: drive a reviewed task graph, run blind auditors as fresh codex exec contexts"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "open-dynamic-workflow",
+  "version": "0.0.1",
+  "description": "A plan → execute → audit harness for LLM agents: a deterministic task-graph engine wrapped in a blind audit loop.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "bin": {
+    "odw": "src/cli.ts"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "llm",
+    "agent",
+    "workflow",
+    "dag",
+    "orchestration",
+    "audit"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  }
+}
