@@ -8,10 +8,11 @@
     "node": ">=23.6"
   },
   "bin": {
-    "odw": "src/cli.ts"
+    "odw-engine": "src/engine-cli.ts"
   },
   "scripts": {
     "test": "node --test",
+    "build": "node scripts/build-plugins.mjs",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [

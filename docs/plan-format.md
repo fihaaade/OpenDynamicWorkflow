@@ -44,8 +44,8 @@ A `version: 1` object with a `nodes` array. Each node is one
 | `impl.executor` | — | Which agent implements it. Omit → `subagent(general-purpose)`. |
 | `humanGate` | — | When `true`, the run pauses for human verification after the task's auditors pass. |
 
-The graph must be **acyclic** and every `dep` must reference a real id — `odw
-validate <graph.json>` checks both.
+The graph must be **acyclic** and every `dep` must reference a real id —
+`engine-cli validate --graph <graph.json>` checks both.
 
 ## What the engine does with it
 
