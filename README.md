@@ -63,8 +63,7 @@ as a fresh `codex exec` context so it can't see the implementer's reasoning.
 
 ## The task graph
 
-A plan compiles to a `version: 1` graph of tasks — see
-[docs/plan-format.md](./docs/plan-format.md).
+A plan compiles to a `version: 1` graph of *implement-and-audit* tasks:
 
 ```jsonc
 { "version": 1, "nodes": [
@@ -75,6 +74,15 @@ A plan compiles to a `version: 1` graph of tasks — see
 ]}
 ```
 
+| Field | Meaning |
+| --- | --- |
+| `id` / `name` | unique id (no `.`) + short title |
+| `deps` | task ids that must settle (pass or exhaust) before this task starts |
+| `acceptanceCriteria` | independently checkable statements every auditor verifies; at least one |
+| `maxAttempts` | implement→audit rounds before the task is logged `failed` (non-halting) |
+| `impl.executor` | optional — which agent implements it (default `subagent(general-purpose)`) |
+| `humanGate` | optional — pause for human verification after the auditors pass |
+
 ## The engine CLI
 
 The shared backbone both plugins drive (state persists under `--state-dir`):
@@ -83,11 +91,16 @@ The shared backbone both plugins drive (state persists under `--state-dir`):
 engine-cli.ts  validate | init | ready | complete | resolve | fail | show | report | status | done
 ```
 
-Try it by hand against the example:
+Try it by hand:
 
 ```bash
-node src/engine-cli.ts validate --graph examples/hello.graph.json
-GID=$(node src/engine-cli.ts init --graph examples/hello.graph.json --state-dir .odw/state)
+cat > /tmp/plan.json <<'JSON'
+{ "version": 1, "nodes": [
+  { "id": "build", "name": "Build it", "deps": [], "acceptanceCriteria": ["it works"], "maxAttempts": 2 }
+] }
+JSON
+node src/engine-cli.ts validate --graph /tmp/plan.json
+GID=$(node src/engine-cli.ts init --graph /tmp/plan.json --state-dir .odw/state)
 node src/engine-cli.ts ready --id "$GID" --state-dir .odw/state
 node --test   # 16 engine tests
 ```
@@ -101,27 +114,13 @@ src/
 plugins/
   claude-code/   .claude-plugin/plugin.json · skills/execute-plan · agents/audit-resolver · scripts/(synced)
   codex/         .codex-plugin/plugin.json · skills/execute-plan · scripts/(synced)
-scripts/build-plugins.mjs   sync the engine into both plugins  (npm run build)
+scripts/build-plugins.mjs   sync the engine into both plugins
 .claude-plugin/marketplace.json   ·   .agents/plugins/marketplace.json
-docs/ · examples/
 ```
 
-`src/` is the single source of truth; `npm run build` copies the engine into each
+`src/` is the single source of truth; `node scripts/build-plugins.mjs` copies the engine into each
 plugin (plugins are copied to a cache on install, so each carries its own engine).
 The engine is dependency-free and covered by `node --test`.
-
-## How it maps to the article
-
-| Article (charge → amplify) | Here |
-| --- | --- |
-| Task dependency graph + per-task subagent | the task graph + per-task `impl.executor` |
-| Plan as a reviewed DAG (not LLM-invented) | the plan format; the graph is a 1:1 transcription |
-| Deterministic engine, orchestration in the host agent | `engine-cli` holds the truth; the skill drives it |
-| Audit subagents to prevent premature "done" | `T.resolve` → blind MECE panel → re-implement loop |
-
-Deliberately **not** here, per the article's "false need" verdict: auto-generating
-and reusing workflows from a bare prompt. You author the plan; the harness
-executes and audits it.
 
 ## Notes
 

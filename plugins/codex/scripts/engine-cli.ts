@@ -1,22 +1,22 @@
 #!/usr/bin/env node
 /**
- * odw-engine — the deterministic engine exposed as a verb-level CLI.
+ * engine-cli — the deterministic engine exposed as a verb-level CLI.
  *
  * This is the shared backbone both the Claude Code plugin and the Codex plugin
  * drive: the HOST agent (Claude Code's main loop, or Codex) is the orchestrator,
  * and it calls these verbs over the shell to advance a persisted task graph.
  * The engine holds the truth; the host spawns the subagents.
  *
- *   odw-engine validate --graph <file>
- *   odw-engine init     --graph <file> [--salt <s>]      -> prints GRAPH_ID
- *   odw-engine ready    --id <gid>                        -> ready subnodes
- *   odw-engine complete --id <gid> --node <subnode>       -> newly-ready subnodes
- *   odw-engine resolve  --id <gid> --node <T.resolve> --panel <json|@file>
- *   odw-engine fail     --id <gid> --node <T.audit.i> [--reason <text>]
- *   odw-engine show     --id <gid> --node <subnode>       -> one subnode as JSON
- *   odw-engine report   --id <gid> [--json]               -> task table
- *   odw-engine status   --id <gid> [--json]               -> subnode table
- *   odw-engine done     --id <gid>                        -> "true" | "false"
+ *   engine-cli validate --graph <file>
+ *   engine-cli init     --graph <file> [--salt <s>]      -> prints GRAPH_ID
+ *   engine-cli ready    --id <gid>                        -> ready subnodes
+ *   engine-cli complete --id <gid> --node <subnode>       -> newly-ready subnodes
+ *   engine-cli resolve  --id <gid> --node <T.resolve> --panel <json|@file>
+ *   engine-cli fail     --id <gid> --node <T.audit.i> [--reason <text>]
+ *   engine-cli show     --id <gid> --node <subnode>       -> one subnode as JSON
+ *   engine-cli report   --id <gid> [--json]               -> task table
+ *   engine-cli status   --id <gid> [--json]               -> subnode table
+ *   engine-cli done     --id <gid>                        -> "true" | "false"
  *
  * Each ready/complete/resolve/fail line is tab-separated: `<id>\t<role>\t<executor>`.
  * Roles: impl → implementer, resolve → audit-resolver, audit → auditor.
@@ -177,7 +177,7 @@ function main(): void {
       console.log(engineFor(flags).done(need(flags, 'id')) ? 'true' : 'false');
       break;
     default:
-      die('usage: odw-engine <validate|init|ready|complete|resolve|fail|show|report|status|done> [--id <gid>] [--graph <file>] [--node <id>] [--panel <json|@file>] [--state-dir <dir>] [--json]');
+      die('usage: engine-cli <validate|init|ready|complete|resolve|fail|show|report|status|done> [--id <gid>] [--graph <file>] [--node <id>] [--panel <json|@file>] [--state-dir <dir>] [--json]');
   }
 }
 

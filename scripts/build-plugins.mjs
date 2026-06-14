@@ -35,9 +35,8 @@ for (const plugin of plugins) {
     copyFileSync(join(root, 'src/engine', f), join(engineDir, f));
   }
   copyFileSync(join(root, 'src/engine-cli.ts'), join(scripts, 'engine-cli.ts'));
-  writeFileSync(
-    join(scripts, 'GENERATED.md'),
-    '# Generated\n\nThese files are copied from `src/` by `scripts/build-plugins.mjs`.\nDo not edit here — edit `src/engine/*` and `src/engine-cli.ts`, then re-run the sync.\n',
-  );
-  console.log(`synced engine (${engineFiles.length} files) + engine-cli.ts → ${plugin}/scripts`);
+  // a minimal package.json so Node runs the synced .ts engine as ESM directly
+  // (no MODULE_TYPELESS_PACKAGE_JSON warning / double-parse when the plugin is installed)
+  writeFileSync(join(scripts, 'package.json'), '{ "type": "module" }\n');
+  console.log(`synced engine (${engineFiles.length} files) + engine-cli.ts + package.json → ${plugin}/scripts`);
 }
