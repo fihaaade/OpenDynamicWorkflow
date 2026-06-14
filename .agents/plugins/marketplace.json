@@ -1,7 +1,8 @@
 {
   "name": "open-dynamic-workflow",
   "owner": {
-    "name": "liangbin"
+    "name": "fihade",
+    "email": "millerliang97@gmail.com"
   },
   "plugins": [
     {

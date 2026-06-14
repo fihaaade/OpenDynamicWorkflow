@@ -9,9 +9,6 @@ against the task's acceptance criteria. If an audit fails, the implementer runs
 again **with the findings** until the task passes or runs out of attempts. The
 engine that tracks all this is pure, deterministic, and never calls an LLM.
 
-This is an open take on the "plan→execute+audit" idea from
-[*我是如何领先 Anthropic 四个月做出 Dynamic Workflow 的*](./我是如何领先%20Anthropic%20四个月做出%20Dynamic%20Workflow%20的.pdf).
-
 ## How it works
 
 The **host agent is the orchestrator**. It drives a deterministic engine through

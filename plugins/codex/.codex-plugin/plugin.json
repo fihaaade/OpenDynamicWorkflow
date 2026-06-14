@@ -2,6 +2,10 @@
   "name": "odw",
   "version": "0.1.0",
   "description": "Open Dynamic Workflow — a plan → execute → audit harness. Drive a reviewed task graph: each task is implemented, then verified by a panel of blind auditors (fresh `codex exec` contexts), and re-implemented with findings until it passes.",
+  "author": {
+    "name": "fihade",
+    "email": "millerliang97@gmail.com"
+  },
   "skills": "./skills/",
   "interface": {
     "displayName": "Open Dynamic Workflow",

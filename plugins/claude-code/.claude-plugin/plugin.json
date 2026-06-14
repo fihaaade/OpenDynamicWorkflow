@@ -3,7 +3,7 @@
   "description": "Open Dynamic Workflow — a plan → execute → audit harness. Drive a reviewed task graph: each task is implemented, then verified by a panel of blind auditors, and re-implemented with findings until it passes.",
   "version": "0.1.0",
   "author": {
-    "name": "liangbin",
+    "name": "fihade",
     "email": "millerliang97@gmail.com"
   },
   "keywords": ["workflow", "dag", "audit", "orchestration", "agent", "plan"]
